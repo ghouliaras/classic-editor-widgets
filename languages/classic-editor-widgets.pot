@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Classic Editor & Widgets 1.3.0\n"
+"Project-Id-Version: Classic Editor & Widgets 1.3.1\n"
 "Report-Msgid-Bugs-To: https://github.com/ghouliaras/classic-editor-widgets/issues\n"
 "POT-Creation-Date: 2024-01-01 00:00+0000\n"
 "MIME-Version: 1.0\n"
@@ -12,30 +12,18 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 
-#: classic-editor-widgets.php:123
-msgid "For the best experience with Classic Editor & Widgets, we recommend installing the <a href=\"%s\" target=\"_blank\">Classic Editor plugin</a>."
-msgstr ""
-
-#: includes/class-classic-editor.php:89
+#: includes/class-classic-editor.php:86
 msgid "Classic Editor Active"
 msgstr ""
 
-#: includes/class-classic-editor.php:95
+#: includes/class-classic-editor.php:100
 msgid "You are using the classic editor with TinyMCE."
 msgstr ""
 
-#: includes/class-classic-editor.php:96
+#: includes/class-classic-editor.php:101
 msgid "All classic editor plugins and meta boxes are supported."
 msgstr ""
 
-#: includes/class-classic-widgets.php:75
-msgid "Widget saved successfully."
-msgstr ""
-
-#: includes/class-classic-widgets.php:76
-msgid "Error saving widget."
-msgstr ""
-
-#: includes/class-classic-widgets.php:108
+#: includes/class-classic-widgets.php:96
 msgid "You are using the classic widgets interface. All classic widgets and their settings are fully supported."
 msgstr ""

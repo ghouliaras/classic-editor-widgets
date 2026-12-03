@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.3.0-2563EB?style=flat-square" alt="Version 1.3.0" />
+  <img src="https://img.shields.io/badge/version-1.3.1-2563EB?style=flat-square" alt="Version 1.3.1" />
   <img src="https://img.shields.io/badge/WordPress-5.0%2B-1E293B?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress 5.0+" />
   <img src="https://img.shields.io/badge/tested%20up%20to-6.8-1E293B?style=flat-square" alt="Tested up to WordPress 6.8" />
   <img src="https://img.shields.io/badge/PHP-7.4%2B-1E293B?style=flat-square&logo=php&logoColor=white" alt="PHP 7.4+" />
@@ -24,7 +24,6 @@ Many sites, themes and client workflows still rely on the classic editing experi
 - Disables the block editor (Gutenberg) for **all post types** — posts, pages and custom post types
 - Restores the classic **TinyMCE** editor with full meta box support
 - Works with plugins that extend the classic editor
-- Dequeues block-editor scripts and styles that aren't needed
 
 **Classic widgets**
 - Restores the classic **Appearance → Widgets** screen with drag & drop
@@ -58,7 +57,7 @@ Then activate it from **Plugins**.
 
 There's nothing to set up. Once activated:
 
-- Editing any post, page or custom post type opens the **classic editor**. A small *"Classic Editor Active"* box in the post sidebar confirms it.
+- Editing any post, page or custom post type opens the **classic editor**. When editing a post, a small *"Classic Editor Active"* box in the sidebar confirms it.
 - **Appearance → Widgets** and the Customizer use the **classic widget** interface.
 
 To go back to the block editor, simply deactivate the plugin — your content is not changed.
@@ -80,13 +79,13 @@ classic-editor-widgets/
 │   ├── class-classic-editor.php      # Classic editor handling
 │   └── class-classic-widgets.php     # Classic widgets handling
 ├── assets/
-│   ├── css/admin.css
-│   └── js/admin.js
+│   └── css/admin.css
 └── languages/classic-editor-widgets.pot
 ```
 
 ## Changelog
 
+- **1.3.1** — Fix the blank Site Editor on block themes, stop adding the content editor to post types that don't have one, respect the per-user "Disable the visual editor" setting, remove the unused admin script.
 - **1.3.0** — WordPress 6.8 compatibility, performance and stability improvements, better error handling, code and security hardening.
 - **1.2.0** — Stability and performance improvements, WordPress 6.4+ compatibility, code organisation.
 - **1.1.0** — Improved text-domain handling, removed unnecessary admin notices, code clean-up.

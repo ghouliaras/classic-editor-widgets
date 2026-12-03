@@ -3,7 +3,7 @@
  * Classic Widgets Handler
  *
  * @package ClassicEditorWidgets
- * @version 1.3.0
+ * @version 1.3.1
  */
 
 // Prevent direct access
@@ -44,9 +44,6 @@ class CEW_Classic_Widgets {
 	public static function admin_setup() {
 		// Add widget management styles
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_widget_styles' ) );
-		
-		// Add widget management scripts
-		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_widget_scripts' ) );
 	}
 
 	/**
@@ -79,37 +76,6 @@ class CEW_Classic_Widgets {
 				CEW_PLUGIN_URL . 'assets/css/admin.css',
 				array(),
 				CEW_VERSION
-			);
-		}
-	}
-
-	/**
-	 * Enqueue widget scripts
-	 */
-	public static function enqueue_widget_scripts() {
-		$screen = get_current_screen();
-		
-		if ( $screen && in_array( $screen->base, array( 'widgets', 'customize' ) ) ) {
-			wp_enqueue_script(
-				'classic-editor-widgets-admin',
-				CEW_PLUGIN_URL . 'assets/js/admin.js',
-				array( 'jquery', 'jquery-ui-sortable', 'jquery-ui-draggable', 'jquery-ui-droppable' ),
-				CEW_VERSION,
-				true
-			);
-
-			// Localize script
-			wp_localize_script(
-				'classic-editor-widgets-admin',
-				'classicEditorWidgets',
-				array(
-					'nonce' => wp_create_nonce( 'classic_editor_widgets_nonce' ),
-					'ajaxurl' => admin_url( 'admin-ajax.php' ),
-					'strings' => array(
-						'widgetSaved' => __( 'Widget saved successfully.', 'classic-editor-widgets' ),
-						'widgetError' => __( 'Error saving widget.', 'classic-editor-widgets' ),
-					),
-				)
 			);
 		}
 	}

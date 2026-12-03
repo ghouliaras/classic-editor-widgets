@@ -3,7 +3,7 @@
  * Classic Editor Handler
  *
  * @package ClassicEditorWidgets
- * @version 1.3.0
+ * @version 1.3.1
  */
 
 // Prevent direct access
@@ -20,27 +20,9 @@ class CEW_Classic_Editor {
 	 * Initialize the classic editor functionality
 	 */
 	public static function init() {
-		add_action( 'init', array( __CLASS__, 'setup_classic_editor' ) );
 		add_action( 'admin_init', array( __CLASS__, 'admin_setup' ) );
 		add_filter( 'use_block_editor_for_post', array( __CLASS__, 'disable_block_editor' ), 10, 2 );
 		add_filter( 'use_block_editor_for_post_type', array( __CLASS__, 'disable_block_editor_for_post_type' ), 10, 2 );
-		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'remove_block_editor_assets' ) );
-	}
-
-	/**
-	 * Setup classic editor
-	 */
-	public static function setup_classic_editor() {
-		// Remove block editor support from post types
-		$post_types = get_post_types( array( 'public' => true ) );
-		
-		foreach ( $post_types as $post_type ) {
-			remove_post_type_support( $post_type, 'editor' );
-			add_post_type_support( $post_type, 'editor' );
-		}
-
-		// Ensure TinyMCE is loaded
-		add_filter( 'user_can_richedit', '__return_true' );
 	}
 
 	/**
@@ -76,33 +58,6 @@ class CEW_Classic_Editor {
 	public static function disable_block_editor_for_post_type( $use_block_editor, $post_type ) {
 		// Always return false to disable block editor
 		return false;
-	}
-
-	/**
-	 * Remove block editor assets
-	 */
-	public static function remove_block_editor_assets() {
-		// Remove block editor scripts
-		wp_dequeue_script( 'wp-block-library' );
-		wp_dequeue_script( 'wp-format-library' );
-		wp_dequeue_script( 'wp-editor' );
-		wp_dequeue_script( 'wp-edit-post' );
-		wp_dequeue_script( 'wp-edit-site' );
-		wp_dequeue_script( 'wp-components' );
-		wp_dequeue_script( 'wp-blocks' );
-		wp_dequeue_script( 'wp-data' );
-		wp_dequeue_script( 'wp-element' );
-		wp_dequeue_script( 'wp-i18n' );
-		wp_dequeue_script( 'wp-keycodes' );
-		wp_dequeue_script( 'wp-url' );
-		wp_dequeue_script( 'wp-viewport' );
-
-		// Remove block editor styles
-		wp_dequeue_style( 'wp-block-library' );
-		wp_dequeue_style( 'wp-format-library' );
-		wp_dequeue_style( 'wp-edit-post' );
-		wp_dequeue_style( 'wp-edit-site' );
-		wp_dequeue_style( 'wp-components' );
 	}
 
 	/**

@@ -3,7 +3,7 @@
  * Plugin Name: Classic Editor & Widgets
  * Plugin URI: https://github.com/ghouliaras/classic-editor-widgets
  * Description: Enables the classic editor and classic widgets in WordPress. Restores the previous "classic" editor with TinyMCE and the old-style widget management screens.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Author: ghouliaras
  * Author URI: https://github.com/ghouliaras
  * License: GPL v2 or later
@@ -15,7 +15,7 @@
  * Requires PHP: 7.4
  *
  * @package ClassicEditorWidgets
- * @version 1.3.0
+ * @version 1.3.1
  */
 
 // Prevent direct access
@@ -24,7 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants
-define( 'CEW_VERSION', '1.3.0' );
+define( 'CEW_VERSION', '1.3.1' );
 define( 'CEW_PLUGIN_FILE', __FILE__ );
 define( 'CEW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CEW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -76,7 +76,6 @@ class Classic_Editor_Widgets {
 		// Admin hooks
 		if ( is_admin() ) {
 			add_action( 'admin_init', array( $this, 'admin_init' ) );
-			add_action( 'admin_enqueue_scripts', array( $this, 'admin_scripts' ) );
 		}
 
 		// Activation and deactivation hooks
@@ -90,22 +89,6 @@ class Classic_Editor_Widgets {
 	public function admin_init() {
 		// Admin initialization tasks can be added here
 	}
-
-	/**
-	 * Admin scripts
-	 */
-	public function admin_scripts() {
-		// Add any custom admin scripts if needed
-		wp_enqueue_script(
-			'classic-editor-widgets-admin',
-			CEW_PLUGIN_URL . 'assets/js/admin.js',
-			array( 'jquery' ),
-			CEW_VERSION,
-			true
-		);
-	}
-
-
 
 	/**
 	 * Plugin activation
